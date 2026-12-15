@@ -31,6 +31,8 @@
 
 ## Schema 使用
 
+面向应用开发者的完整说明见 [`docs/schema-usage.md`](docs/schema-usage.md)，其中包含 VS Code 字段补全和检查、Error Lens 诊断展示、本地命令行 lint，以及可复制的 GitHub Actions CI 配置。
+
 ### Repository Compose
 
 用于校验提交到应用仓库的 Compose 文件。顶层 `x-casaos` 和规范化的 `x-casaos.id` 为必填字段。

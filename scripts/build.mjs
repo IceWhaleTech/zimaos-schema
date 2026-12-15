@@ -36,8 +36,8 @@ for (const file of schemaFiles) {
   await cp(file, outputPath);
 }
 
-const publicPaths = schemaFiles.map((file) =>
-  `/${path.relative(root, file).split(path.sep).join("/")}`,
+const publicPaths = schemaFiles.map(
+  (file) => `/${path.relative(root, file).split(path.sep).join("/")}`,
 );
 
 await writeFile(path.join(outputDirectory, "index.html"), renderHome(publicPaths));
@@ -143,6 +143,7 @@ function renderLlms(origin) {
 ## Documentation
 
 - [x-casaos field documentation](${origin}/docs/README.md): Markdown reference generated from the published extension schema.
+- [Schema usage guide](${origin}/docs/schema-usage.md): User guide for VS Code completion and diagnostics, command-line linting, and reproducible CI validation.
 
 ## Application Deployment
 
@@ -192,5 +193,9 @@ function page(title, content) {
 }
 
 function escapeHTML(value) {
-  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 }
