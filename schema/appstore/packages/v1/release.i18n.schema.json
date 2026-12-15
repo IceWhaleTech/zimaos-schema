@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZimaOS package release localization",
+  "description": "Localized fields for the adjacent release.json. The directory identifies the package and version. Omitted fields inherit their base values.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "$ref": "common.schema.json#/$defs/schemaReference",
+      "description": "Schema for this translation. Exclude it when merging the display fields."
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString",
+      "description": "Localized display name of this release."
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString",
+      "description": "Localized summary of this version."
+    },
+    "changelog": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString",
+      "description": "Localized release notes as inline Markdown.",
+      "contentMediaType": "text/markdown"
+    },
+    "icon": {
+      "$ref": "common.schema.json#/$defs/assetPath",
+      "description": "Replacement icon relative to the release directory.",
+      "examples": ["assets/zh_CN/icon.png"]
+    },
+    "screenshots": {
+      "description": "Replace the entire gallery in this order. Paths may reuse files from the default or another locale.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/assetPath" },
+      "examples": [["assets/zh_CN/screenshots/01.png", "assets/screenshots/02.png"]]
+    }
+  },
+  "anyOf": [
+    { "required": ["title"] },
+    { "required": ["description"] },
+    { "required": ["changelog"] },
+    { "required": ["icon"] },
+    { "required": ["screenshots"] }
+  ],
+  "examples": [{ "changelog": "- 修复许可证信息显示异常。" }]
+}

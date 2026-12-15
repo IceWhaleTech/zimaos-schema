@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZimaOS package repository",
+  "description": "Repository identity and architectures with recommended packages.",
+  "type": "object",
+  "required": ["schema_version", "name", "title", "architectures"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "$ref": "common.schema.json#/$defs/schemaReference",
+      "description": "Schema for the repository descriptor."
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schemaVersion",
+      "description": "Repository descriptor protocol version."
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/packageName",
+      "description": "Stable repository identifier.",
+      "examples": ["zimaos-packages"]
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString",
+      "description": "Repository name displayed to users.",
+      "examples": ["ZimaOS Packages"]
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString",
+      "description": "Short summary of the repository's contents."
+    },
+    "homepage": {
+      "$ref": "common.schema.json#/$defs/httpsUrl",
+      "description": "Project page for this repository."
+    },
+    "architectures": {
+      "description": "Architectures with a catalog in this distribution.",
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/architecture" },
+      "uniqueItems": true,
+      "examples": [["x86_64", "aarch64"]]
+    }
+  }
+}

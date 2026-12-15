@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZimaOS package index localization",
+  "description": "Translations for the locale in packages.<locale>.json. Merge by name and preserve the order and builds in packages.json.",
+  "type": "object",
+  "required": ["packages"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "$ref": "common.schema.json#/$defs/schemaReference",
+      "description": "Schema for this translation. Exclude it when merging the display fields."
+    },
+    "packages": {
+      "description": "Only packages with translated fields. Each name must occur once and exist in the base index.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "$ref": "common.schema.json#/$defs/packageName",
+            "description": "Untranslated identifier matching the package in the base index."
+          },
+          "title": {
+            "$ref": "common.schema.json#/$defs/nonEmptyString",
+            "description": "Localized package display name."
+          },
+          "description": {
+            "$ref": "common.schema.json#/$defs/nonEmptyString",
+            "description": "Localized summary of the newest recommended version."
+          }
+        },
+        "anyOf": [{ "required": ["title"] }, { "required": ["description"] }]
+      }
+    }
+  },
+  "examples": [{ "packages": [{ "name": "terma", "description": "自托管的 Web 工作台。" }] }]
+}

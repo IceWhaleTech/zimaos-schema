@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZimaOS Mod-Store v2 catalog",
+  "description": "The mod-v2.json array supports GitHub repositories, direct RAW downloads and self-hosted version information.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["name", "title"],
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "$ref": "common.schema.json#/$defs/packageName",
+        "description": "Module identifier used for installation."
+      },
+      "title": {
+        "$ref": "common.schema.json#/$defs/nonEmptyString",
+        "description": "Module name displayed to users."
+      },
+      "repo": {
+        "$ref": "common.schema.json#/$defs/githubRepository",
+        "description": "GitHub repository that publishes the module."
+      },
+      "version": {
+        "$ref": "common.schema.json#/$defs/version",
+        "description": "Optional version pinned to a direct RAW download."
+      },
+      "url": {
+        "$ref": "common.schema.json#/$defs/httpsUrl",
+        "description": "Direct RAW image download, optionally paired with a version or self-hosted metadata."
+      },
+      "self_hosted_url": {
+        "$ref": "common.schema.json#/$defs/httpsUrl",
+        "description": "URL of self-hosted version information. Mod-Store has used both JSON and text files."
+      }
+    },
+    "oneOf": [
+      {
+        "title": "GitHub repository",
+        "required": ["repo"],
+        "properties": { "version": false, "url": false, "self_hosted_url": false },
+        "examples": [{ "name": "zima_cron", "title": "zima_cron", "repo": "chicohaager/cron" }]
+      },
+      {
+        "title": "RAW download with an optional version",
+        "required": ["url"],
+        "properties": { "repo": false, "self_hosted_url": false },
+        "examples": [
+          {
+            "name": "manticore",
+            "title": "manticore",
+            "url": "https://cdn.jsdelivr.net/gh/IceWhaleTech/manticore@main/manticore.raw"
+          },
+          {
+            "name": "folio",
+            "title": "Folio",
+            "version": "v0.0.187-beta.97",
+            "url": "https://github.com/IceWhaleTech/Mod-Store/releases/download/folio-v0.0.187-beta.97/folio.raw"
+          }
+        ]
+      },
+      {
+        "title": "Self-hosted version information with an optional RAW download",
+        "required": ["self_hosted_url"],
+        "properties": { "repo": false, "version": false },
+        "examples": [
+          {
+            "name": "mobile_backup",
+            "title": "Mobile Backup",
+            "self_hosted_url": "https://casaos.oss-cn-shanghai.aliyuncs.com/IceWhaleTech/icewhale_backup/releases/download/mobile_backup.json"
+          },
+          {
+            "name": "zimaos_ai",
+            "title": "ZimaOS AI",
+            "url": "https://casaos.oss-cn-shanghai.aliyuncs.com/IceWhaleTech/ZimaOS-AI/releases/download/v0.0.86/zimaos_ai.raw",
+            "self_hosted_url": "https://casaos.oss-cn-shanghai.aliyuncs.com/IceWhaleTech/ZimaOS-AI/releases/download/zimaos_ai.txt"
+          }
+        ]
+      }
+    ]
+  }
+}

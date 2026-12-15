@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZimaOS package index",
+  "description": "One summary for each active package, with the recommended version for each supported architecture.",
+  "type": "object",
+  "required": ["schema_version", "packages"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "$ref": "common.schema.json#/$defs/schemaReference",
+      "description": "Schema for the unified package index."
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schemaVersion",
+      "description": "Package index protocol version."
+    },
+    "packages": {
+      "description": "Packages available for installation, each identified by a unique name.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/package" }
+    }
+  },
+  "$defs": {
+    "package": {
+      "type": "object",
+      "required": ["name", "builds"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "common.schema.json#/$defs/packageName",
+          "description": "Package identifier used to find metadata/<name>/versions.json."
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/nonEmptyString",
+          "description": "Display name. Use name when this field is absent."
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/nonEmptyString",
+          "description": "Plain-text summary from the newest recommended version."
+        },
+        "builds": {
+          "description": "One recommended version per available architecture.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/build" }
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "required": ["architecture", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "architecture": {
+          "$ref": "common.schema.json#/$defs/architecture",
+          "description": "CPU architecture targeted by the recommended build."
+        },
+        "version": {
+          "$ref": "common.schema.json#/$defs/version",
+          "description": "Version recommended for this architecture, including any rollback."
+        },
+        "url": {
+          "$ref": "common.schema.json#/$defs/httpsUrl",
+          "description": "Optional direct RAW image download. When omitted, consult the version's release.json."
+        },
+        "sha256": {
+          "$ref": "common.schema.json#/$defs/sha256",
+          "description": "Optional RAW image digest. It may be supplied independently of url."
+        }
+      },
+      "examples": [{ "architecture": "aarch64", "version": "v2026.8.5-zimaos.6" }]
+    }
+  }
+}

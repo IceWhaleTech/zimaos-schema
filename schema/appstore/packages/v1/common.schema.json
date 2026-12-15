@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZimaOS Packages shared types",
+  "description": "Field definitions shared by the version 1 distribution catalogs.",
+  "$defs": {
+    "schemaReference": {
+      "description": "Relative URI or absolute HTTPS URL of this document's JSON Schema.",
+      "type": "string",
+      "format": "uri-reference",
+      "pattern": "^(?:https://[^/\\s]+/|(?!/|[A-Za-z][A-Za-z0-9+.-]*:))[^?#\\s]+\\.schema\\.json$",
+      "examples": ["../schema/v1/packages.schema.json"]
+    },
+    "schemaVersion": {
+      "description": "Distribution protocol version used by clients to interpret this document.",
+      "type": "integer",
+      "const": 1
+    },
+    "nonEmptyString": {
+      "description": "Text containing at least one non-whitespace character.",
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "packageName": {
+      "description": "Stable identifier used in package paths and installation commands.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "examples": ["apk", "oci-mirror-proxy", "terma"]
+    },
+    "githubRepository": {
+      "description": "GitHub repository in owner/repository form, preserving the spelling of both names.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/(?!\\.{1,2}$)[A-Za-z0-9_.-]+$",
+      "examples": ["IceWhaleTech/ZimaOS-doconverter", "chicohaager/cron"]
+    },
+    "version": {
+      "description": "Semantic version of the ZimaOS package, optionally prefixed with v. Includes the packaging revision when present.",
+      "type": "string",
+      "pattern": "^v?(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$",
+      "examples": ["v2026.8.5-zimaos.6", "1.0.0", "v1.2.3-rc.1+build.5"]
+    },
+    "architecture": {
+      "description": "CPU architecture reported by uname -m. The corresponding directories are amd64 and arm64.",
+      "type": "string",
+      "enum": ["x86_64", "aarch64"]
+    },
+    "sha256": {
+      "description": "Full SHA-256 digest in lowercase hexadecimal.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "maxLength": 64,
+      "examples": ["966c1984832abf099e687b05aa27733a4d84e0f0c67002e04457b2aca78007f6"]
+    },
+    "bundlePrefix": {
+      "description": "Extended bundle digest prefix assigned after a directory collision. Length increases by four digits from 16 to 64.",
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{4}){4,16}$",
+      "examples": ["c015cd09adfa398c"]
+    },
+    "sizeBytes": {
+      "description": "File size in bytes.",
+      "type": "integer",
+      "minimum": 0,
+      "examples": [4067328]
+    },
+    "httpsUrl": {
+      "description": "Absolute HTTPS URL with a host and no embedded credentials.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://(?![^/?#]*@)[^/:?#\\s]+(?:[/?#:]|$)",
+      "examples": ["https://github.com/runui/zimaos-packages"]
+    },
+    "assetPath": {
+      "description": "File path inside this version's assets directory, relative to release.json. Dot segments and URL escapes are prohibited.",
+      "type": "string",
+      "pattern": "^assets/[^/\\\\?#%\\u0000-\\u001f]+(?:/[^/\\\\?#%\\u0000-\\u001f]+)*$",
+      "not": { "pattern": "/\\.{1,2}(?:/|$)" },
+      "examples": ["assets/icon.svg", "assets/screenshots/01.png"]
+    }
+  }
+}

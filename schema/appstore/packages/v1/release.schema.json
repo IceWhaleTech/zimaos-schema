@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZimaOS package release",
+  "description": "Store information and downloads for one package version. Detailed instructions may be available in README.md beside this file.",
+  "type": "object",
+  "required": ["schema_version", "name", "version", "builds"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "$ref": "common.schema.json#/$defs/schemaReference",
+      "description": "Schema for a version's release descriptor."
+    },
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schemaVersion",
+      "description": "Release descriptor protocol version."
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/packageName",
+      "description": "Package identifier matching the package directory."
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString",
+      "description": "Display name for this version. Use name when omitted."
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/version",
+      "description": "Version shared by all builds in this descriptor."
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString",
+      "description": "Short plain-text description of this package version."
+    },
+    "license": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString",
+      "description": "Software license declared in the build manifest.",
+      "examples": ["MIT", "GPL-2.0-only"]
+    },
+    "homepage": {
+      "$ref": "common.schema.json#/$defs/httpsUrl",
+      "description": "Project homepage for this software."
+    },
+    "categories": {
+      "description": "Store categories assigned to this version.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/nonEmptyString" },
+      "examples": [["network", "utilities"]]
+    },
+    "changelog": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString",
+      "description": "Inline Markdown describing the changes in this version.",
+      "contentMediaType": "text/markdown",
+      "examples": ["- Updated the runtime.\n- Fixed the license display."]
+    },
+    "icon": {
+      "$ref": "common.schema.json#/$defs/assetPath",
+      "description": "Path to the version's icon, relative to release.json.",
+      "examples": ["assets/icon.png"]
+    },
+    "screenshots": {
+      "description": "Screenshot paths in display order, relative to release.json.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/assetPath" },
+      "examples": [["assets/screenshots/01.png", "assets/screenshots/02.png"]]
+    },
+    "builds": {
+      "description": "The default build for each architecture supported by this version. See versions.json for the recommended version.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/build" }
+    },
+    "archived_builds": {
+      "description": "Superseded builds of this same version. Omit when there are no previous builds.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/build" }
+    }
+  },
+  "$defs": {
+    "build": {
+      "type": "object",
+      "required": ["architecture", "url", "sha256", "size_bytes", "bundle_sha256", "bundle_url", "checksums_url"],
+      "additionalProperties": false,
+      "properties": {
+        "architecture": {
+          "$ref": "common.schema.json#/$defs/architecture",
+          "description": "CPU architecture supported by this image."
+        },
+        "url": {
+          "$ref": "common.schema.json#/$defs/httpsUrl",
+          "description": "Direct download of the installable RAW image."
+        },
+        "sha256": {
+          "$ref": "common.schema.json#/$defs/sha256",
+          "description": "SHA-256 digest of the RAW image."
+        },
+        "size_bytes": {
+          "$ref": "common.schema.json#/$defs/sizeBytes",
+          "description": "RAW image size in bytes."
+        },
+        "bundle_sha256": {
+          "$ref": "common.schema.json#/$defs/sha256",
+          "description": "SHA-256 digest identifying the complete distribution bundle."
+        },
+        "bundle_prefix": {
+          "$ref": "common.schema.json#/$defs/bundlePrefix",
+          "description": "Directory prefix when a collision required more than the first 12 digits of bundle_sha256."
+        },
+        "bundle_url": {
+          "$ref": "common.schema.json#/$defs/httpsUrl",
+          "description": "Download of the complete distribution bundle, including the RAW image and source archives."
+        },
+        "checksums_url": {
+          "$ref": "common.schema.json#/$defs/httpsUrl",
+          "description": "Download of SHA256SUMS for the extracted bundle members."
+        }
+      }
+    }
+  }
+}

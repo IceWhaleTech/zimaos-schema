@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZimaOS repository localization",
+  "description": "Display fields for the locale in repository.<locale>.json. Missing fields inherit from repository.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "$ref": "common.schema.json#/$defs/schemaReference",
+      "description": "Schema for this translation. Exclude it when merging the display fields."
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString",
+      "description": "Localized display name of the repository."
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString",
+      "description": "Localized repository summary."
+    }
+  },
+  "anyOf": [{ "required": ["title"] }, { "required": ["description"] }],
+  "examples": [{ "title": "ZimaOS 软件包" }]
+}

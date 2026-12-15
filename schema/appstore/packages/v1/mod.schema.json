@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZimaOS Mod-Store catalog",
+  "description": "The original mod.json array. Each module points to a GitHub repository or a specific RAW release.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["name", "title"],
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "$ref": "common.schema.json#/$defs/packageName",
+        "description": "Module identifier used for installation."
+      },
+      "title": {
+        "$ref": "common.schema.json#/$defs/nonEmptyString",
+        "description": "Module name displayed to users."
+      },
+      "repo": {
+        "$ref": "common.schema.json#/$defs/githubRepository",
+        "description": "GitHub repository that publishes the module."
+      },
+      "version": {
+        "$ref": "common.schema.json#/$defs/version",
+        "description": "Version of the RAW image. Required for a direct download."
+      },
+      "url": {
+        "$ref": "common.schema.json#/$defs/httpsUrl",
+        "description": "Direct download of the specified RAW image."
+      }
+    },
+    "oneOf": [
+      {
+        "title": "GitHub repository",
+        "required": ["repo"],
+        "properties": { "version": false, "url": false },
+        "examples": [{ "name": "doconverter", "title": "doconverter", "repo": "IceWhaleTech/ZimaOS-doconverter" }]
+      },
+      {
+        "title": "Versioned RAW download",
+        "required": ["version", "url"],
+        "properties": { "repo": false },
+        "examples": [
+          {
+            "name": "filens",
+            "title": "FiLens CLI",
+            "version": "0.5.1",
+            "url": "https://cdn.jsdelivr.net/gh/IceWhaleTech/Mod-Store@main/builtin/filens/0.5.1/filens.raw"
+          }
+        ]
+      }
+    ]
+  }
+}
