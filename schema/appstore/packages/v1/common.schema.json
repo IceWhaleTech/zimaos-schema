@@ -4,11 +4,11 @@
   "description": "Field definitions shared by the version 1 distribution catalogs.",
   "$defs": {
     "schemaReference": {
-      "description": "Relative URI or absolute HTTPS URL of this document's JSON Schema.",
+      "description": "Absolute URL of this document's JSON Schema. Omit when no schema host is configured.",
       "type": "string",
-      "format": "uri-reference",
-      "pattern": "^(?:https://[^/\\s]+/|(?!/|[A-Za-z][A-Za-z0-9+.-]*:))[^?#\\s]+\\.schema\\.json$",
-      "examples": ["../schema/v1/packages.schema.json"]
+      "$ref": "#/$defs/webUrl",
+      "pattern": "^[^:]+://[^/?#]+/[^?#\\s]+\\.schema\\.json$",
+      "examples": ["https://schema.zimaos.com/schema/appstore/packages/v1/packages.schema.json"]
     },
     "schemaVersion": {
       "description": "Distribution protocol version used by clients to interpret this document.",
@@ -62,12 +62,18 @@
       "minimum": 0,
       "examples": [4067328]
     },
-    "httpsUrl": {
-      "description": "Absolute HTTPS URL with a host and no embedded credentials.",
+    "webUrl": {
+      "description": "Absolute HTTP or HTTPS URL with a host, optional port and no embedded credentials.",
       "type": "string",
       "format": "uri",
-      "pattern": "^https://(?![^/?#]*@)[^/:?#\\s]+(?:[/?#:]|$)",
+      "pattern": "^https?://(?:\\[[0-9A-Fa-f:.]+\\]|[^/\\[\\]:?#@\\s\\\\]+)(?::[0-9]+)?(?:[/?#][^\\s\\\\]*)?$",
       "examples": ["https://github.com/runui/zimaos-packages"]
+    },
+    "downloadUrl": {
+      "description": "Absolute artifact URL. Download protocols can evolve independently of web links.",
+      "type": "string",
+      "$ref": "#/$defs/webUrl",
+      "examples": ["http://192.168.1.20:8080/packages/demo.raw"]
     },
     "assetPath": {
       "description": "File path inside this version's assets directory, relative to release.json. Locale directories use lowercase ll_cc. Dot segments and URL escapes are prohibited.",

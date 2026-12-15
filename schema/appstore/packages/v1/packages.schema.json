@@ -60,8 +60,8 @@
           "description": "Version recommended for this architecture, including any rollback."
         },
         "url": {
-          "$ref": "common.schema.json#/$defs/httpsUrl",
-          "description": "Optional direct RAW image download. When omitted, consult the version's release.json."
+          "$ref": "common.schema.json#/$defs/downloadUrl",
+          "description": "Optional direct RAW image download. The version's release.json may also omit it when no download host is configured."
         },
         "sha256": {
           "$ref": "common.schema.json#/$defs/sha256",

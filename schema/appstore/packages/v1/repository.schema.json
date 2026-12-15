@@ -29,7 +29,7 @@
       "description": "Short summary of the repository's contents."
     },
     "homepage": {
-      "$ref": "common.schema.json#/$defs/httpsUrl",
+      "$ref": "common.schema.json#/$defs/webUrl",
       "description": "Project page for this repository."
     },
     "architectures": {

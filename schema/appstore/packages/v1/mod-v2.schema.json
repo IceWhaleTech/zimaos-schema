@@ -25,11 +25,11 @@
         "description": "Optional version pinned to a direct RAW download."
       },
       "url": {
-        "$ref": "common.schema.json#/$defs/httpsUrl",
+        "$ref": "common.schema.json#/$defs/downloadUrl",
         "description": "Direct RAW image download, optionally paired with a version or self-hosted metadata."
       },
       "self_hosted_url": {
-        "$ref": "common.schema.json#/$defs/httpsUrl",
+        "$ref": "common.schema.json#/$defs/webUrl",
         "description": "URL of self-hosted version information. Mod-Store has used both JSON and text files."
       }
     },

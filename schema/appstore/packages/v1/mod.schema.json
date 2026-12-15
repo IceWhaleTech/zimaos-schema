@@ -25,7 +25,7 @@
         "description": "Version of the RAW image. Required for a direct download."
       },
       "url": {
-        "$ref": "common.schema.json#/$defs/httpsUrl",
+        "$ref": "common.schema.json#/$defs/downloadUrl",
         "description": "Direct download of the specified RAW image."
       }
     },
@@ -34,7 +34,13 @@
         "title": "GitHub repository",
         "required": ["repo"],
         "properties": { "version": false, "url": false },
-        "examples": [{ "name": "doconverter", "title": "doconverter", "repo": "IceWhaleTech/ZimaOS-doconverter" }]
+        "examples": [
+          {
+            "name": "doconverter",
+            "title": "doconverter",
+            "repo": "IceWhaleTech/ZimaOS-doconverter"
+          }
+        ]
       },
       {
         "title": "Versioned RAW download",

@@ -36,7 +36,7 @@
       "examples": ["MIT", "GPL-2.0-only"]
     },
     "homepage": {
-      "$ref": "common.schema.json#/$defs/httpsUrl",
+      "$ref": "common.schema.json#/$defs/webUrl",
       "description": "Project homepage for this software."
     },
     "categories": {
@@ -80,7 +80,7 @@
   "$defs": {
     "build": {
       "type": "object",
-      "required": ["architecture", "url", "sha256", "size_bytes", "bundle_sha256", "bundle_url", "checksums_url"],
+      "required": ["architecture", "sha256", "size_bytes", "bundle_sha256"],
       "additionalProperties": false,
       "properties": {
         "architecture": {
@@ -88,7 +88,7 @@
           "description": "CPU architecture supported by this image."
         },
         "url": {
-          "$ref": "common.schema.json#/$defs/httpsUrl",
+          "$ref": "common.schema.json#/$defs/downloadUrl",
           "description": "Direct download of the installable RAW image."
         },
         "sha256": {
@@ -108,11 +108,11 @@
           "description": "Directory prefix when a collision required more than the first 12 digits of bundle_sha256."
         },
         "bundle_url": {
-          "$ref": "common.schema.json#/$defs/httpsUrl",
+          "$ref": "common.schema.json#/$defs/downloadUrl",
           "description": "Download of the complete distribution bundle, including the RAW image and source archives."
         },
         "checksums_url": {
-          "$ref": "common.schema.json#/$defs/httpsUrl",
+          "$ref": "common.schema.json#/$defs/downloadUrl",
           "description": "Download of SHA256SUMS for the extracted bundle members."
         }
       }
