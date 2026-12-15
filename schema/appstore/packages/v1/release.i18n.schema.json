@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "ZimaOS package release localization",
-  "description": "Localized fields for the adjacent release.json. The directory identifies the package and version. Omitted fields inherit their base values.",
+  "description": "Localized fields in release.<locale>.json. Use lowercase ll_cc locale codes. The directory identifies the package and version. Omitted fields inherit their base values.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -25,14 +25,14 @@
     "icon": {
       "$ref": "common.schema.json#/$defs/assetPath",
       "description": "Replacement icon relative to the release directory.",
-      "examples": ["assets/zh_CN/icon.png"]
+      "examples": ["assets/zh_cn/icon.png"]
     },
     "screenshots": {
       "description": "Replace the entire gallery in this order. Paths may reuse files from the default or another locale.",
       "type": "array",
       "uniqueItems": true,
       "items": { "$ref": "common.schema.json#/$defs/assetPath" },
-      "examples": [["assets/zh_CN/screenshots/01.png", "assets/screenshots/02.png"]]
+      "examples": [["assets/zh_cn/screenshots/01.png", "assets/screenshots/02.png"]]
     }
   },
   "anyOf": [

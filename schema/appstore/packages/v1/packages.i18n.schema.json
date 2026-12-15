@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "ZimaOS package index localization",
-  "description": "Translations for the locale in packages.<locale>.json. Merge by name and preserve the order and builds in packages.json.",
+  "description": "Translations for packages.<locale>.json. Use lowercase ll_cc locale codes. Merge by name and preserve the order and builds in packages.json.",
   "type": "object",
   "required": ["packages"],
   "additionalProperties": false,

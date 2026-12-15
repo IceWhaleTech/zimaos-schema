@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "ZimaOS repository localization",
-  "description": "Display fields for the locale in repository.<locale>.json. Missing fields inherit from repository.json.",
+  "description": "Display fields for repository.<locale>.json. Use lowercase ll_cc locale codes. Missing fields inherit from repository.json.",
   "type": "object",
   "additionalProperties": false,
   "properties": {

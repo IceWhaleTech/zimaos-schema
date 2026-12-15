@@ -70,11 +70,13 @@
       "examples": ["https://github.com/runui/zimaos-packages"]
     },
     "assetPath": {
-      "description": "File path inside this version's assets directory, relative to release.json. Dot segments and URL escapes are prohibited.",
+      "description": "File path inside this version's assets directory, relative to release.json. Locale directories use lowercase ll_cc. Dot segments and URL escapes are prohibited.",
       "type": "string",
       "pattern": "^assets/[^/\\\\?#%\\u0000-\\u001f]+(?:/[^/\\\\?#%\\u0000-\\u001f]+)*$",
       "not": { "pattern": "/\\.{1,2}(?:/|$)" },
-      "examples": ["assets/icon.svg", "assets/screenshots/01.png"]
+      "if": { "pattern": "^assets/[A-Za-z]{2}[-_][A-Za-z]{2}/" },
+      "then": { "pattern": "^assets/[a-z]{2}_[a-z]{2}/" },
+      "examples": ["assets/icon.svg", "assets/screenshots/01.png", "assets/zh_cn/icon.svg"]
     }
   }
 }
